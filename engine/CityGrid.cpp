@@ -11,7 +11,7 @@ bool higherPriority(Incident* a, Incident* b)
 }
 
 namespace {
-    const int MAXID = INT_MAX;
+    const int MAXID = 999999999;;
 
     bool isWs(char c)
     {
@@ -42,7 +42,7 @@ namespace {
 
     bool parseInt(const string& s, int lo, int hi, int& out)
     {
-        if (s.empty())
+        if (s.empty() || s.size() > 9)     
             return false;
 
         long long v = 0;
