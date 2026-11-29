@@ -1,4 +1,3 @@
-
 #pragma once
 
 #include <iostream>
@@ -13,6 +12,9 @@
 #include "HashMap.h"
 #include "MaxHeap.h"
 
+// free function used as the heap comparator
+bool higherPriority(Incident* a, Incident* b);
+
 // Owns the four structures and keeps them synchronized.
 class CityGrid {
 
@@ -25,7 +27,6 @@ class CityGrid {
     void closeIncident(int id);          // heap (if pending) + hash + BST
 
 public:
-    bool higherPriority(Incident* a, Incident* b);
     CityGrid() : desk(higherPriority) {}
 
     void loadJunctions(const std::string& fileName, std::istream& in);
