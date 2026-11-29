@@ -1,0 +1,72 @@
+LOAD junctions.txt: 1 accepted, 0 rejected
+LOAD incidents.txt: 0 accepted, 0 rejected
+> HASH_STATS
+HASH capacity=11 size=0
+> INC_REPORT 1 1 FIRE 1 1
+INCIDENT REPORTED 1
+> INC_REPORT 2 1 FIRE 1 2
+INCIDENT REPORTED 2
+> INC_REPORT 3 1 FIRE 1 3
+INCIDENT REPORTED 3
+> INC_REPORT 4 1 FIRE 1 4
+INCIDENT REPORTED 4
+> INC_REPORT 5 1 FIRE 1 5
+INCIDENT REPORTED 5
+> INC_REPORT 6 1 FIRE 1 6
+INCIDENT REPORTED 6
+> INC_REPORT 7 1 FIRE 1 7
+INCIDENT REPORTED 7
+> INC_REPORT 8 1 FIRE 1 8
+INCIDENT REPORTED 8
+> HASH_STATS
+HASH capacity=11 size=8
+> INC_REPORT 9 1 FIRE 1 9
+INCIDENT REPORTED 9
+> HASH_STATS
+HASH capacity=23 size=9
+> INC_FIND 3
+INCIDENT 3 junction=1 category=FIRE severity=1 time=3 status=REPORTED
+> INC_FIND 9
+INCIDENT 9 junction=1 category=FIRE severity=1 time=9 status=REPORTED
+> INC_REPORT 10 1 FIRE 1 10
+INCIDENT REPORTED 10
+> INC_REPORT 11 1 FIRE 1 11
+INCIDENT REPORTED 11
+> INC_REPORT 12 1 FIRE 1 12
+INCIDENT REPORTED 12
+> INC_REPORT 13 1 FIRE 1 13
+INCIDENT REPORTED 13
+> INC_REPORT 14 1 FIRE 1 14
+INCIDENT REPORTED 14
+> INC_REPORT 15 1 FIRE 1 15
+INCIDENT REPORTED 15
+> INC_REPORT 16 1 FIRE 1 16
+INCIDENT REPORTED 16
+> INC_REPORT 17 1 FIRE 1 17
+INCIDENT REPORTED 17
+> INC_REPORT 18 1 FIRE 1 18
+INCIDENT REPORTED 18
+> HASH_STATS
+HASH capacity=47 size=18
+> INC_FIND 12
+INCIDENT 12 junction=1 category=FIRE severity=1 time=12 status=REPORTED
+> INC_LIST
+INCIDENTS 18
+INCIDENT 1 junction=1 category=FIRE severity=1 time=1 status=REPORTED
+INCIDENT 2 junction=1 category=FIRE severity=1 time=2 status=REPORTED
+INCIDENT 3 junction=1 category=FIRE severity=1 time=3 status=REPORTED
+INCIDENT 4 junction=1 category=FIRE severity=1 time=4 status=REPORTED
+INCIDENT 5 junction=1 category=FIRE severity=1 time=5 status=REPORTED
+INCIDENT 6 junction=1 category=FIRE severity=1 time=6 status=REPORTED
+INCIDENT 7 junction=1 category=FIRE severity=1 time=7 status=REPORTED
+INCIDENT 8 junction=1 category=FIRE severity=1 time=8 status=REPORTED
+INCIDENT 9 junction=1 category=FIRE severity=1 time=9 status=REPORTED
+INCIDENT 10 junction=1 category=FIRE severity=1 time=10 status=REPORTED
+INCIDENT 11 junction=1 category=FIRE severity=1 time=11 status=REPORTED
+INCIDENT 12 junction=1 category=FIRE severity=1 time=12 status=REPORTED
+INCIDENT 13 junction=1 category=FIRE severity=1 time=13 status=REPORTED
+INCIDENT 14 junction=1 category=FIRE severity=1 time=14 status=REPORTED
+INCIDENT 15 junction=1 category=FIRE severity=1 time=15 status=REPORTED
+INCIDENT 16 junction=1 category=FIRE severity=1 time=16 status=REPORTED
+INCIDENT 17 junction=1 category=FIRE severity=1 time=17 status=REPORTED
+INCIDENT 18 junction=1 category=FIRE severity=1 time=18 status=REPORTED

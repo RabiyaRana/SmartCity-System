@@ -1,0 +1,3 @@
+30|Thirty|PLAIN
+20|Twenty|PLAIN
+10|Ten|PLAIN

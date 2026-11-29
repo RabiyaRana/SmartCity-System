@@ -1,0 +1,11 @@
+1|Main St|PLAIN
+
+  
+2|City Hospital | HOSPITAL
+x|Bad|PLAIN
+3||FIRE
+4|Name|ZOO
+1|Dup|PLAIN
+5|Only
++7|Sign|PLAIN
+1234567890|Long|PLAIN

@@ -1,0 +1,54 @@
+LOAD junctions.txt: 1 accepted, 0 rejected
+LOAD incidents.txt: 1 accepted, 0 rejected
+> FOO 1
+ERROR line 2: unknown command FOO
+> city_list
+ERROR line 3: unknown command city_list
+> CITY_ADD 5 X
+ERROR line 4: wrong argument count
+> CITY_ADD 0 X PLAIN
+ERROR line 5: invalid junction ID
+> CITY_ADD 5 a|b PLAIN
+ERROR line 6: invalid name
+> CITY_ADD 5 X ZOO
+ERROR line 7: invalid type
+> CITY_ADD 1 X PLAIN
+ERROR line 8: duplicate junction ID
+> CITY_FIND abc
+ERROR line 9: invalid junction ID
+> CITY_FIND 42
+ERROR line 10: junction 42 not found
+> INC_REPORT x 1 FIRE 3 1
+ERROR line 11: invalid incident ID
+> INC_REPORT 2 y FIRE 3 1
+ERROR line 12: invalid junction ID
+> INC_REPORT 2 1 FLOOD 3 1
+ERROR line 13: invalid category
+> INC_REPORT 2 1 FIRE 9 1
+ERROR line 14: invalid severity
+> INC_REPORT 2 1 FIRE 3 -1
+ERROR line 15: invalid timestamp
+> INC_REPORT 1 1 FIRE 3 1
+ERROR line 16: duplicate incident ID
+> INC_REPORT 2 9 FIRE 3 1
+ERROR line 17: junction 9 not found
+> INC_FIND 77
+ERROR line 18: incident 77 not found
+> INC_CLOSE 77
+ERROR line 19: incident 77 not found
+> REQUEST 77
+ERROR line 20: incident 77 not found
+> REQUEST 1
+INCIDENT PENDING 1
+> REQUEST 1
+ERROR line 22: incident 1 is already PENDING
+> CITY_LIST extra
+ERROR line 23: wrong argument count
+> INC_FIND	007
+ERROR line 24: incident 7 not found
+> INC_REPORT 00002 000001 CRIME 05 000
+INCIDENT REPORTED 2
+> INC_LIST
+INCIDENTS 2
+INCIDENT 1 junction=1 category=FIRE severity=3 time=10 status=PENDING
+INCIDENT 2 junction=1 category=CRIME severity=5 time=0 status=REPORTED

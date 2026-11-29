@@ -1,0 +1,25 @@
+ERROR junctions.txt:3: invalid junction ID
+ERROR junctions.txt:4: empty name
+ERROR junctions.txt:5: invalid type
+ERROR junctions.txt:6: duplicate junction ID
+ERROR junctions.txt:7: wrong field count
+ERROR junctions.txt:8: invalid junction ID
+ERROR junctions.txt:9: invalid junction ID
+LOAD junctions.txt: 2 accepted, 7 rejected
+ERROR incidents.txt:3: duplicate incident ID
+ERROR incidents.txt:4: invalid incident ID
+ERROR incidents.txt:5: invalid junction ID
+ERROR incidents.txt:6: invalid category
+ERROR incidents.txt:7: invalid severity
+ERROR incidents.txt:8: invalid timestamp
+ERROR incidents.txt:9: junction 9 not found
+ERROR incidents.txt:10: wrong field count
+LOAD incidents.txt: 2 accepted, 8 rejected
+> CITY_LIST
+JUNCTIONS 2
+JUNCTION 1 Main St PLAIN
+JUNCTION 2 City Hospital HOSPITAL
+> INC_LIST
+INCIDENTS 2
+INCIDENT 10 junction=1 category=MEDICAL severity=5 time=100 status=REPORTED
+INCIDENT 17 junction=2 category=CRIME severity=2 time=0 status=REPORTED
