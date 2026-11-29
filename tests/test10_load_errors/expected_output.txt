@@ -1,10 +1,10 @@
-ERROR junctions.txt:3: invalid junction ID
-ERROR junctions.txt:4: empty name
-ERROR junctions.txt:5: invalid type
-ERROR junctions.txt:6: duplicate junction ID
-ERROR junctions.txt:7: wrong field count
-ERROR junctions.txt:8: invalid junction ID
-ERROR junctions.txt:9: invalid junction ID
+ERROR junctions.txt:5: invalid junction ID
+ERROR junctions.txt:6: empty name
+ERROR junctions.txt:7: invalid type
+ERROR junctions.txt:8: duplicate junction ID
+ERROR junctions.txt:9: wrong field count
+ERROR junctions.txt:10: invalid junction ID
+ERROR junctions.txt:11: invalid junction ID
 LOAD junctions.txt: 2 accepted, 7 rejected
 ERROR incidents.txt:3: duplicate incident ID
 ERROR incidents.txt:4: invalid incident ID
