@@ -1,4 +1,3 @@
-
 #ifndef AVL_H
 #define AVL_H
 
@@ -27,6 +26,7 @@ private:
     };
 
     Node* root;
+    int count = 0;
 
     static int getHeight(Node* r)
     {
@@ -153,7 +153,7 @@ private:
             return;
 
         inOrder(r->left, visit);
-        visit(r->value);
+        visit(r->key, r->value);          // key AND value
         inOrder(r->right, visit);
     }
 
@@ -163,7 +163,7 @@ private:
         if (r == nullptr)
             return;
 
-        visit(r->value);
+        visit(r->key, r->value);          // key AND value
         preOrder(r->left, visit);
         preOrder(r->right, visit);
     }
@@ -197,6 +197,7 @@ public:
     {
         removeNode(root);
         root = nullptr;
+        count = 0;
     }
 
     bool insert(K key, V value)
@@ -205,6 +206,7 @@ public:
             return false;
 
         root = insertNode(root, key, value);
+        ++count;
         return true;
     }
 
@@ -219,31 +221,20 @@ public:
     }
 
     template <typename Func>
-    void inorderTraversal(Func visit)
+    void inorder(Func visit)              // was inorderTraversal
     {
         inOrder(root, visit);
     }
 
     template <typename Func>
-    void preorderTraversal(Func visit)
+    void preorder(Func visit)             // was preorderTraversal
     {
         preOrder(root, visit);
     }
-    V* find(const K& k)
+
+    int size() const
     {
-        Node* n = root;
-
-        while (n)
-        {
-            if (k < n->key)
-                n = n->left;
-            else if (n->key < k)
-                n = n->right;
-            else
-                return &n->val;
-        }
-
-        return nullptr;
+        return count;
     }
 };
 
