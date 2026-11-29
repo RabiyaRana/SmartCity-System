@@ -1,7 +1,6 @@
+#ifndef BST_H            // was AVL_H (same guard as AVL.h = bug)
+#define BST_H
 
-
-#ifndef AVL_H
-#define AVL_H
 template <typename K, typename V>
 class BST
 {
@@ -22,6 +21,7 @@ class BST
     };
 
     Node* root;
+    int count = 0;
 
     // ---------- INORDER ----------
     template <typename F>
@@ -83,6 +83,7 @@ public:
         if (root == nullptr)
         {
             root = newNode;
+            ++count;
             return true;
         }
 
@@ -111,6 +112,7 @@ public:
         else
             parent->right = newNode;
 
+        ++count;
         return true;
     }
 
@@ -132,7 +134,6 @@ public:
     }
 
     // ---------- DELETE ----------
-
     bool remove(const K& key)
     {
         Node* curr = root;
@@ -188,7 +189,7 @@ public:
             // Do not delete curr->value because
             // it has already been transferred
             delete curr;
-
+            --count;                      // NEW
             return true;
         }
 
@@ -208,10 +209,14 @@ public:
         // Delete the removed Incident object
         delete curr->value;
         delete curr;
-
+        --count;                          // NEW
         return true;
     }
 
+    int size() const
+    {
+        return count;
+    }
 
     // ---------- INORDER ----------
     template <typename F>
@@ -232,7 +237,8 @@ public:
     {
         destroy(root);
         root = nullptr;
+        count = 0;
     }
-
 };
+
 #endif
